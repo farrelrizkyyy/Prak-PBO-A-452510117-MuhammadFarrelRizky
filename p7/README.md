@@ -1,13 +1,13 @@
-# LAPORAN PRAKTIKUM PEMROGRAMAN BERBASIS OBJEK
+# **LAPORAN PRAKTIKUM PEMROGRAMAN BERBASIS OBJEK**
 
 | Informasi Praktikan | Keterangan |
 | :--- | :--- |
 | *Nama* | Muhammad Farrel Rizky |
 | *NPM* | 4525210117 |
-| *Kelas* | A |
+| *Kelas* | Prak. PBO A Room AI |
 | *Mata Kuliah* | Pemrograman Berbasis Objek (PBO) |
-| *Pertemuan* | Pertemuan 7 - Relasi Objek dan UML Class Diagram |
-| *Tanggal* | 15/10/2026 |
+| *Pertemuan* | Praktikum 07 — Komposisi dan Agregasi |
+| *Tanggal* | 01/10/2026 |
 
 ---
 
@@ -15,100 +15,131 @@
 
 ### 1.1. File: Buku.java
 *Penjelasan Kode:*
-> Kelas `Buku` merepresentasikan relasi **Komposisi** terhadap kelas internal `Bab`. Komposisi terwujud melalui tiga aturan utama: objek bagian (`Bab`) dibuat di dalam kelas `Buku` melalui method `tambahBab` (bukan menerima objek dari luar), constructor `Bab` bersifat privat agar hanya bisa diinisiasi oleh induknya, serta method `get()` menggunakan `List.copyOf(bab)` untuk mencegah *collection leakage* dari luar. Selain itu, terdapat validasi untuk memastikan jumlah eksemplar tidak bernilai negatif.
+> `Buku.java` menerapkan komposisi dengan `Bab`. Bab dibuat melalui `Buku`, jumlah eksemplar divalidasi, koleksi bab dilindungi, dan stok tidak boleh berkurang saat sudah habis.
 
 *Bukti Eksekusi (Screenshot):*
-- *Before* (Kondisi awal / Kesalahan kompilasi):
-![SS Before Buku.java](images/bukusebelum.png)
-
-- *After* (Kondisi akhir / Eksekusi berhasil):
-![SS After Buku.java](images/bukusesudah.png)
+- *Before:* ![Buku.java Before](images/bukuJavaBefore.png)
+- *Before lanjutan:* ![Buku.java Before 2](images/bukuJavaBefore2.png)
+- *After:* ![Buku.java After](images/bukuJavaAfter.png)
+- *After lanjutan:* ![Buku.java After 2](images/bukuJavaAfter2.png)
 
 ### 1.2. File: Jurusan.java
 *Penjelasan Kode:*
-> Kelas `Jurusan` merepresentasikan relasi **Agregasi** terhadap kelas `Mahasiswa`. Berbeda dengan komposisi, objek `Mahasiswa` diterima dari luar melalui method `daftarkan(Mahasiswa m)` dan tetap dapat hidup mandiri meskipun objek `Jurusan` dilepas atau dihapus. Validasi diterapkan untuk menolak nilai `null` serta mencegah duplikasi data mahasiswa yang sudah terdaftar.
+> `Jurusan.java` menerapkan agregasi dengan `Mahasiswa`. Mahasiswa dibuat dari luar, dapat didaftarkan dan dikeluarkan, serta tetap dapat digunakan setelah keluar dari jurusan.
 
 *Bukti Eksekusi (Screenshot):*
-- *Before* (Kondisi awal / Kesalahan kompilasi):
-![SS Before Jurusan.java](images/jurusanjavasebelum.png)
-
-- *After* (Kondisi akhir / Eksekusi berhasil):
-![SS After Jurusan.java](images/jurusanjavasesudah.png)
+- *Before:* ![Jurusan.java Before](images/jurusanJavaBefore.png)
+- *Before lanjutan:* ![Jurusan.java Before 2](images/jurusanJavaBefore2.png)
+- *After:* ![Jurusan.java After](images/jurusanJavaAfter.png)
+- *After lanjutan:* ![Jurusan.java After 2](images/jurusanJavaAfter2.png)
 
 ### 1.3. File: PerpustakaanService.java
 *Penjelasan Kode:*
-> Kelas `PerpustakaanService` berfungsi sebagai lapisan layanan (*service layer*) yang mengelola operasional sistem perpustakaan, seperti menyimpan koleksi buku, mencari buku berdasarkan nomor induk, serta memproses alur peminjaman dan pengembalian buku dengan memperbarui ketersediaan stok eksemplar.
+> `PerpustakaanService.java` menyimpan referensi koleksi buku dan menyediakan operasi penambahan koleksi, pencarian, peminjaman, serta pengembalian.
 
 *Bukti Eksekusi (Screenshot):*
-- *Before* (Kondisi awal / Kesalahan kompilasi):
-![SS Before PerpustakaanService.java](images/perpustakaanservicesebelum.png)
+- *Before:* ![PerpustakaanService.java Before](images/perpustakaanServiceBefore.png)
+- *After:* ![PerpustakaanService.java After](images/perpustakaanServiceAfter.png)
 
-- *After* (Kondisi akhir / Eksekusi berhasil):
-![SS After PerpustakaanService.java](images/perpustakaanservicesesudah.png
+### 1.4. File: Main.java
+*Penjelasan Kode:*
+> `Main.java` menjadi penguji komposisi buku-bab, agregasi jurusan-mahasiswa, perlindungan koleksi, dan operasi perpustakaan.
+
+*Bukti Eksekusi (Screenshot):*
+- *Code:* ![Main.java](images/codeMainJava.png)
+- *Perpustakaan:* ![Main.java Perpustakaan](images/mainJavaPerpustakaan.png)
+
+*Bukti komposisi:*
+- *Before:* ![getBab Before](images/getBabBefore.png)
+- *After:* ![getBab After](images/getBabAfter.png)
 
 ### Output
 *Output Program Java:*
-![Output PHP](images\runningprogramjava.png)
+- *Setelah PerpustakaanService dimasukkan ke Main.java:* ![Output Java](images/runJavaAfterPerpustakaan.png)
 
 ---
 
 ## 2. Implementasi PHP
 
-### 2.1. File: relasi.php (Bab & Buku)
+PHP menerapkan komposisi dan agregasi pada `relasi.php` dan `main.php`. Karena PHP tidak memiliki nested class seperti Java, batas pembuatan `Bab` dijaga melalui konvensi bahwa `Bab` dibuat melalui `Buku::tambahBab()`.
+
+### 2.1. File: relasi.php
 *Penjelasan Kode:*
-> Kelas `Buku` dan `Bab` pada PHP menerapkan konsep komposisi serupa dengan Java. Karena PHP tidak mendukung *nested class*, disiplin komposisi dijaga melalui konvensi perancangan, constructor `readonly` pada `Bab`, serta enkapsulasi larik objek di dalam kelas `Buku`. Validasi parameter juga disematkan untuk mencegah nilai eksemplar negatif.
+> `relasi.php` mendefinisikan `Bab`, `Buku`, `Mahasiswa`, dan `Jurusan`. `Bab` dibuat oleh `Buku`, sedangkan `Mahasiswa` berasal dari luar dan dapat didaftarkan atau dikeluarkan dari `Jurusan`.
 
 *Bukti Eksekusi (Screenshot):*
-- *Before* (Kondisi awal / Galat logika):
-![SS Before relasi.php (Buku)](images/relasibab&bukusebelum.png)
+- *Before bagian 1:* ![relasi.php Before](images/relasiPHPBefore.png)
+- *Before bagian 2:* ![relasi.php Before 2](images/relasiPHPBefore2.png)
+- *Before bagian 3:* ![relasi.php Before 3](images/relasiPHPBefore3.png)
+- *After bagian 1:* ![relasi.php After](images/relasiPHPAfter.png)
+- *After bagian 2:* ![relasi.php After 2](images/relasiPHPAfter2.png)
+- *After bagian 3:* ![relasi.php After 3](images/relasiPHPAfter3.png)
 
-- *After* (Kondisi akhir / Eksekusi berhasil):
-![SS After relasi.php (Buku)](images/relasibab&bukusesudah.png)
-
-### 2.2. File: relasi.php (Jurusan & Mahasiswa)
+### 2.2. File: main.php
 *Penjelasan Kode:*
-> Kelas `Jurusan` dan `Mahasiswa` pada PHP mengimplementasikan relasi **Agregasi**. Objek `Mahasiswa` diinjeksikan dari luar ke dalam larik koleksi jurusan melalui method `daftarkan()` dan dapat dikeluarkan melalui `keluarkan()` tanpa menghancurkan eksistensi objek mahasiswa di luar lingkup jurusan tersebut.
+> `main.php` menjalankan demonstrasi komposisi buku-bab serta agregasi jurusan-mahasiswa.
 
 *Bukti Eksekusi (Screenshot):*
-- *Before* (Kondisi awal / Galat logika):
-![SS Before relasi.php (Jurusan)](images/relasijurusan&mahasiswasebelum.png)
-
-- *After* (Kondisi akhir / Eksekusi berhasil):
-![SS After relasi.php (Jurusan)](images/relasijurusan&mahasiswasesudah.png)
-
-### 2.3. File: main.php
-*Penjelasan Kode:*
-> Berkas `main.php` berfungsi sebagai titik masuk eksekusi utama (*entry point*) untuk menguji hasil implementasi kelas-kelas berbasis PHP, memastikan relasi komposisi dan agregasi berjalan sesuai dengan rancangan spesifikasi sistem.
-
-*Bukti Eksekusi (Screenshot):*
-- *Before* (Kondisi awal / Galat logika):
-![SS Before main.php](images/mainphpsebelum.png)
-
-- *After* (Kondisi akhir / Eksekusi berhasil):
-![SS After main.php](images/mainphpsesudah.png)
+- *Before:* ![main.php Before](images/runPHPBefore.png)
+- *After:* ![main.php After](images/runPHPAfter.png)
 
 ### Output
 *Output Program PHP:*
-![Output PHP](images/runningprogramphp.png)
+![Hasil Running PHP](images/runPHPAfter.png)
 
 ---
 
-### 2.4. File: perpustakaan-kerangka.puml (Class Diagram Sistem Perpustakaan)
-*Penjelasan Kode:*
-> Berkas `perpustakaan-kerangka.puml` adalah kerangka dasar perancangan class diagram Sistem Perpustakaan yang dikembangkan secara bertahap. Berkas ini mendefinisikan struktur paket `model` (mencakup kelas abstrak `Koleksi`, `Buku`, `Bab`, `Anggota`, `Peminjaman`, serta enumerasi status dan jenis keanggotaan) dan paket `service` (`PerpustakaanService`), yang kemudian dilengkapi dengan notasi derajat keterikatan (*multiplicity* serta relasi komposisi dan agregasi).
+## 3. Diagram UML
 
-*Bukti Eksekusi (Screenshot):*
-- *Before* (Kondisi awal / Berkas kerangka asli dengan bagian TODO):
-![SS Before perpustakaan-kerangka.puml](images/perpustakaankerangkasebelum.png)
+Diagram UML dibuat untuk memodelkan komposisi `Buku` dan `Bab` serta agregasi `Jurusan` dan `Mahasiswa`.
 
-- *After* (Kondisi akhir / Berkas kerangka yang telah dilengkapi seluruh kelas dan relasinya):
-![SS After perpustakaan-kerangka.puml](images/perpustakaankerangkasesudah.png)
+- *PUML Before:* ![PUML Before](images/pumlBefore.png)
+- *PUML After:* ![PUML After](images/pumlAfter.png)
+- *Code PUML Before:* ![Code PUML Before](images/codePUMLBefore.png)
+- *Code PUML After:* ![Code PUML After](images/codePUMLAfter.png)
+- *Code PUML After lanjutan:* ![Code PUML After 2](images/codePUMLAfter2.png)
 
-### Output
-*Output Render Diagram Kerangka Class:*
-![Output Kerangka Class Diagram](images/runninguml.png)
+Sumber diagram: [perpustakaan-kerangka.puml](src/setelah/uml/perpustakaan-kerangka.puml).
 
 ---
 
-## 4. Kesimpulan
-> Praktikum Pertemuan 7 ini berhasil membuktikan pemahaman mendalam mengenai pemodelan objek dan perbedaannya secara struktural di dalam kode pemrograman (Java dan PHP). Relasi **Komposisi** (seperti `Buku` dan `Bab`) menuntut objek bagian dibuat di dalam induk dan dilindungi dari modifikasi luar (*collection leakage*), di mana objek bagian akan musnah bersama induknya. Sebaliknya, relasi **Agregasi** (seperti `Jurusan` dan `Mahasiswa`) memperbolehkan objek bagian hidup secara mandiri meskipun dilepas dari objek induknya. Penerapan *multiplicity* dan diagram UML (`usecase`, `class`, dan `sequence`) juga memperjelas batasan serta aturan bisnis dari Sistem Perpustakaan.
+## 4. Analisis Perbandingan
+
+### Komposisi: Buku dan Bab
+
+`Buku` dan `Bab` adalah komposisi karena `Bab` tidak bermakna sebagai bagian buku lain dan siklus hidupnya dikendalikan oleh `Buku`. Pada Java, nested class dan constructor private membatasi pembuatan `Bab` dari luar. Pada PHP, pembatasan dilakukan melalui konvensi karena PHP tidak menyediakan nested class.
+
+### Agregasi: Jurusan dan Mahasiswa
+
+`Jurusan` dan `Mahasiswa` adalah agregasi karena `Mahasiswa` dapat dibuat dari luar, didaftarkan atau dikeluarkan, dan tetap hidup meskipun tidak lagi menjadi anggota jurusan.
+
+### Perbedaan Enkapsulasi Java dan PHP
+
+Java menggunakan nested class, constructor private, dan `List.copyOf()` untuk melindungi koleksi internal. PHP menggunakan class terpisah, konstruktor publik, array yang dikembalikan secara by-value, serta properti readonly pada `Bab`.
+
+---
+
+## 5. Cara Menjalankan
+
+### Java
+
+Menjalankan dari folder `src/setelah/java`:
+
+```bash
+javac -d out $(find . -name "*.java")
+java -cp out Main
+```
+
+### PHP
+
+Menjalankan dari folder `src/setelah/php`:
+
+```bash
+php main.php
+```
+
+---
+
+## 6. Kesimpulan
+
+Praktikum Pertemuan 07 menunjukkan perbedaan komposisi dan agregasi serta pentingnya menjaga validasi invariant dan enkapsulasi koleksi. Komposisi `Buku-Bab` merepresentasikan kepemilikan bagian yang kuat, sedangkan agregasi `Jurusan-Mahasiswa` merepresentasikan hubungan yang lebih longgar. Java dan PHP mencapai tujuan yang sama meskipun mekanisme pembatasan akses dan koleksinya berbeda.
