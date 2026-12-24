@@ -1,4 +1,5 @@
 id\ac\univpancasila\perpustakaan\model\Jurusan.class
+id\ac\univpancasila\perpustakaan\Main.class
 id\ac\univpancasila\perpustakaan\service\PerpustakaanService.class
 id\ac\univpancasila\perpustakaan\model\Anggota.class
 id\ac\univpancasila\perpustakaan\model\Jurusan$Mahasiswa.class
