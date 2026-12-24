@@ -1,5 +1,4 @@
 <?php
-
 declare(strict_types=1);
 
 // ══ INTERFACE — kontrak "apa yang bisa dilakukan" ═══════════════
@@ -21,14 +20,15 @@ enum TipeBahanBakar: string
 {
     case Bensin  = 'bensin';
     case Solar   = 'solar';
-    case Listrik = 'listrik'; // TODO 1 (Langkah 2): ditambahkan
+    // TODO 1 (Langkah 2): tambahkan case Listrik = 'listrik';
+    case Listrik = 'listrik';
 
-    /** TODO 2: kembalikan label yang enak dibaca. */
+    /** TODO 2: kembalikan label yang enak dibaca. Petunjuk: match ($this) { ... } */
     public function label(): string
     {
         return match ($this) {
-            self::Bensin  => 'Bensin',
-            self::Solar   => 'Solar',
+            self::Bensin => 'Bensin',
+            self::Solar => 'Solar',
             self::Listrik => 'Listrik',
         };
     }
@@ -37,22 +37,22 @@ enum TipeBahanBakar: string
     public function hargaPerSatuan(): float
     {
         return match ($this) {
-            self::Bensin  => 12000.0,
-            self::Solar   => 10500.0,
+            self::Bensin => 12000.0,
+            self::Solar => 10500.0,
             self::Listrik => 2500.0,
-        };
+        };   // ganti
     }
 
     /** TODO 4 */
     public function biayaPengisian(float $jumlah): float
     {
-        return $jumlah * $this->hargaPerSatuan();
+        return $this->hargaPerSatuan() * $jumlah;   // ganti
     }
 
     /** TODO 5: hanya Listrik yang ramah lingkungan. */
     public function ramahLingkungan(): bool
     {
-        return $this === self::Listrik;
+        return $this === self::Listrik;   // ganti
     }
 }
 
@@ -62,12 +62,14 @@ trait Loggable
     /**
      * TODO 6: cetak baris log berformat:
      *         [14:32:05] Mobil: servis berkala selesai
+     *
+     * Petunjuk: static::class memberi nama kelas yang memakai trait ini.
      */
     public function log(string $pesan): void
     {
+        // TODO 6
         $waktu = date('H:i:s');
-        $namaKelas = (new ReflectionClass(static::class))->getShortName();
-        printf('[%s] %s: %s%s', $waktu, $namaKelas, $pesan, PHP_EOL);
+        echo sprintf("[%s] %s: %s\n", $waktu, static::class, $pesan);
     }
 }
 
@@ -82,7 +84,7 @@ abstract class Kendaraan
     /** TODO 7: umur kendaraan, tidak boleh negatif. */
     public function umur(int $tahunSekarang): int
     {
-        return max(0, $tahunSekarang - $this->tahun);
+        return max(0, $tahunSekarang - $this->tahun);   // ganti
     }
 
     abstract public function jumlahRoda(): int;
@@ -104,76 +106,48 @@ final class Mobil extends Kendaraan implements Movable, Fuelable
         parent::__construct($merek, $tahun);
     }
 
-    public function jumlahRoda(): int
-    {
-        return 4;
-    }
+    public function jumlahRoda(): int { return 4; }
 
     // TODO 8: lengkapi kontrak Movable dan Fuelable.
-    public function bergerak(): void
-    {
-        printf('%s melaju di jalan raya%s', $this->merek, PHP_EOL);
+    public function bergerak(): void {
+        $this->log("melaju di jalan raya");
+    }
+    public function kecepatanMaksimum(): float { return 180.0; }
+    public function isiBahanBakar(float $jumlah): void {
+        $this->log("mengisi bahan bakar");
+        $this->isiTangki = max(0, min($this->kapasitas, $this->isiTangki + $jumlah));
     }
 
-    public function kecepatanMaksimum(): float
-    {
-        return 180.0;
-    }
-
-    public function isiBahanBakar(float $jumlah): void
-    {
-        if ($jumlah <= 0) {
-            echo "  [Error] Jumlah pengisian harus lebih dari 0.", PHP_EOL;
-            return;
-        }
-        if ($this->isiTangki + $jumlah > $this->kapasitas) {
-            $this->isiTangki = $this->kapasitas;
-            echo "  [Info] Tangki penuh!", PHP_EOL;
-        } else {
-            $this->isiTangki += $jumlah;
-        }
-    }
-
-    public function kapasitasTangki(): float
-    {
-        return $this->kapasitas;
-    }
-    public function tipeBahanBakar(): TipeBahanBakar
-    {
-        return TipeBahanBakar::Bensin;
-    }
-    public function getIsiTangki(): float
-    {
-        return $this->isiTangki;
-    }
+    public function kapasitasTangki(): float { return $this->kapasitas; }
+    public function tipeBahanBakar(): TipeBahanBakar { return TipeBahanBakar::Bensin; }
+    public function getIsiTangki(): float { return $this->isiTangki; }
 }
 
-// TODO Langkah 4: Buat kelas Sepeda (extends Kendaraan implements Movable, BUKAN Fuelable)
-final class Sepeda extends Kendaraan implements Movable
+// TODO Langkah 4: buat Sepeda — extends Kendaraan implements Movable,
+//                 TETAPI BUKAN Fuelable.
+class Sepeda extends Kendaraan implements Movable
 {
-    public function __construct(string $merek, int $tahun)
-    {
-        parent::__construct($merek, $tahun);
+    public function jumlahRoda(): int { return 2; }
+
+    public function bergerak(): void {
+        echo "Sepeda sedang dikayuh.\n";
     }
 
-    public function jumlahRoda(): int
-    {
-        return 2;
-    }
-
-    public function bergerak(): void
-    {
-        printf('%s dikayuh dengan santai di jalur sepeda%s', $this->merek, PHP_EOL);
-    }
-
-    public function kecepatanMaksimum(): float
-    {
-        return 35.0;
-    }
+    public function kecepatanMaksimum(): float { return 25.0; }
 }
 
-// TODO Langkah 5: Buat kelas Pesanan yang memakai trait Loggable (bukan kerabat Kendaraan)
+/**
+ * TODO Langkah 5: buat kelas Pesanan yang juga memakai trait Loggable.
+ * Kelas ini sama sekali bukan kerabat Kendaraan — itulah maksud
+ * "penggunaan ulang horizontal".
+ */
 class Pesanan
 {
     use Loggable;
+
+    public function __construct(private readonly string $namaPelanggan) {}
+
+    public function proses(): void {
+        $this->log("memproses pesanan untuk {$this->namaPelanggan}");
+    }
 }
